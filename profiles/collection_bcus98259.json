@@ -1,0 +1,203 @@
+{
+  "_comment": "Unified disc profile for The ICO & Shadow of the Colossus Collection (USA, BCUS98259). Contains only release identifiers, hashes, and code cutpoints -- no copyrighted game code, firmware, keys, or assets.",
+  "collection": {
+    "name": "The ICO & Shadow of the Colossus Collection",
+    "title_id": "BCUS98259",
+    "region": "USA",
+    "known_alt_title_ids": {
+      "BCES01097": "Europe/PAL Disc",
+      "BCAS20208": "Asia Disc",
+      "NPUA80677": "Shadow of the Colossus PSN (USA)",
+      "NPUA80676": "ICO PSN (USA)"
+    },
+    "shared_files": [
+      "PARAM.SFO",
+      "ICON0.PNG",
+      "PIC0.PNG",
+      "PIC1.PNG",
+      "SND0.AT3",
+      "USRDIR/EBOOT.BIN"
+    ]
+  },
+  "sdl2_windows": {
+    "_comment": "Official SDL2 development package (zlib license) for DualSense/DualShock 4 support on Windows.",
+    "url": "https://github.com/libsdl-org/SDL/releases/download/release-2.32.10/SDL2-devel-2.32.10-VC.zip",
+    "file": "SDL2-devel-2.32.10-VC.zip",
+    "sha256": "af347939395a58b365846aaea27391e69f9ec9d4dd650d6ac40802159b418a6e",
+    "size_mb": 7.2,
+    "dir": "SDL2-2.32.10"
+  },
+  "games": {
+    "ico": {
+      "title": "ICO",
+      "binary_name": "ico",
+      "ini_name": "ico.ini",
+      "elf_name": "ICO.elf",
+      "release": "The ICO & Shadow of the Colossus Collection (USA, BCUS98259) - ICO",
+      "self_candidates": [
+        "USRDIR/ICO.self",
+        "USRDIR/ico.self",
+        "USRDIR/ICO.SELF"
+      ],
+      "self_sha256": "bef83af9cea5c98ab09f272f47c5af7da9784e771866559f53a7f83ab9971334",
+      "elf_sha256": "ac96e07650b3e3b631c1df2995c904af8a15e6cac09f428c851c99873d9709c8",
+      "required_files": [
+        "PARAM.SFO",
+        "USRDIR/ICO/ico.psarc"
+      ],
+      "copy_entries": [
+        "PARAM.SFO",
+        "ICON0.PNG",
+        "PIC0.PNG",
+        "SND0.AT3",
+        "USRDIR/EBOOT.BIN",
+        "USRDIR/ICO"
+      ],
+      "save_dir": "BCUS98174_ICO",
+      "ppu": {
+        "code_end": "0x3BC7B4",
+        "auto_code_end_fallback": true
+      },
+      "spu_images": [
+        {
+          "name": "spu_0000_at_00464380",
+          "sha256": "b75ddb2c345196afea95524caa3408ae74d03eb282e3e0dc22733229bfdd6aa7",
+          "code_end": null
+        },
+        {
+          "name": "spu_0001_at_00465C80",
+          "sha256": "c45c773e46a9f5e8e15f03310b457dcaed940d0b46fba414b7c39f3ec8050742",
+          "code_end": "0xAD68"
+        },
+        {
+          "name": "spu_0002_at_0046E480",
+          "sha256": "2bf63b96000318de2d8dcf238521bd1bbc4d0ec1788c0e3859120674ecc99c97",
+          "code_end": "0x7E48"
+        },
+        {
+          "name": "spu_0003_at_00473600",
+          "sha256": "a7d44b015c5c9dca4f8523931ed6d0786bb5058b0757fc8484e39a0cbea5ed82",
+          "code_end": "0x10568"
+        },
+        {
+          "name": "spu_0004_at_00483D00",
+          "sha256": "1cf29ea3617e57144c0cf561017dc36debc7b91672ce1f16d46596ef3c7e8b12",
+          "code_end": "0xAD30"
+        },
+        {
+          "name": "spu_0005_at_0048CC80",
+          "sha256": "5b6a086a6c226c1c3eb49197bb494ccf9b1c66cf0ae78da007d7f8a33279c5a7",
+          "code_end": null
+        }
+      ],
+      "spu_overlays": [
+        {
+          "_comment": "MultiStream DSP page: ICO's own spu_0005 running at LS 0x30000 inside image 4 (MultiStream mixer).",
+          "dir": "msdsp_30000",
+          "source": "spu_image:spu_0005_at_0048CC80",
+          "target_image_id": 4,
+          "rebase": "0x30000",
+          "prefix": "msdsp30000_",
+          "code_end": null,
+          "extra_funcs": "0x30080,0x30090,0x30F28"
+        },
+        {
+          "_comment": "ATRAC codec from the user's own PS3 firmware (RPCS3 dev_flash). Lifted locally only; never redistributed.",
+          "dir": "flashatrac",
+          "source": "dev_flash:sys/external/flashATRAC.pic",
+          "target_image_id": 4,
+          "sha256": "1edf54e1323dd736b71958ca56307d536dedc7c05ccb0dd3b2a3be1af5b50e30",
+          "firmware": "4.91",
+          "rebase": "0x33100",
+          "prefix": "flashatrac_",
+          "code_end": "0x385D0",
+          "extra_funcs": null
+        }
+      ],
+      "runtime_env": {
+        "PS3_TITLE": "ICO",
+        "GCM_FLIPCB_ONTICK": "1",
+        "GCM_PREPAREFLIP_QUEUE": "1",
+        "GCM_NV3089_GPU_COPY": "1",
+        "PS3RECOMP_RSX_ENGINE": "dispatch",
+        "ICO_SKIP_MLAA": "1",
+        "ICO_QUIET": "1",
+        "ICO_60FPS": "1",
+        "ICO_EXIT_ITEM": "1"
+      }
+    },
+    "sotc": {
+      "title": "Shadow of the Colossus",
+      "binary_name": "sotc",
+      "ini_name": "sotc.ini",
+      "elf_name": "SHADOW.elf",
+      "release": "The ICO & Shadow of the Colossus Collection (USA, BCUS98259) - Shadow of the Colossus",
+      "self_candidates": [
+        "USRDIR/SHADOW.self",
+        "USRDIR/Shadow.self",
+        "USRDIR/shadow.self",
+        "USRDIR/SHADOW.SELF",
+        "USRDIR/SOTC.self",
+        "USRDIR/NICO.self",
+        "USRDIR/EBOOT.BIN"
+      ],
+      "self_sha256": null,
+      "elf_sha256": null,
+      "required_files": [
+        "PARAM.SFO",
+        "USRDIR/SHADOW/nico.psarc"
+      ],
+      "copy_entries": [
+        "PARAM.SFO",
+        "ICON0.PNG",
+        "PIC0.PNG",
+        "SND0.AT3",
+        "USRDIR/EBOOT.BIN",
+        "USRDIR/SHADOW"
+      ],
+      "save_dir": "BCUS98174_SOTC",
+      "ppu": {
+        "_comment": "code_end is auto-detected from the ELF's .lib.stub trampoline table on the user's BCUS98259 SHADOW.elf; known PSN NPUA80677 value is 0x4ECD54.",
+        "code_end": "auto",
+        "known_code_ends": {
+          "NPUA80677": "0x4ECD54"
+        },
+        "auto_code_end_fallback": true
+      },
+      "spu_images": [],
+      "spu_overlays": [
+        {
+          "_comment": "MultiStream DSP PIC image (mstream_dsp_reverb.pic, entry 0x98) auto-matched from extracted SPU ELFs and rebased to LS 0x30000.",
+          "dir": "msdsp_30000",
+          "source": "spu_auto:multistream_dsp",
+          "target_image_role": "multistream_mixer",
+          "rebase": "0x30000",
+          "prefix": "msdsp30000_",
+          "code_end": null,
+          "extra_funcs": null
+        },
+        {
+          "_comment": "ATRAC codec from the user's own PS3 firmware (RPCS3 dev_flash). Lifted locally only; never redistributed.",
+          "dir": "flashatrac",
+          "source": "dev_flash:sys/external/flashATRAC.pic",
+          "target_image_role": "multistream_mixer",
+          "sha256": "1edf54e1323dd736b71958ca56307d536dedc7c05ccb0dd3b2a3be1af5b50e30",
+          "firmware": "4.91",
+          "rebase": "0x33100",
+          "prefix": "flashatrac_",
+          "code_end": "0x385D0",
+          "extra_funcs": null
+        }
+      ],
+      "runtime_env": {
+        "PS3_TITLE": "Shadow of the Colossus",
+        "GCM_FLIPCB_ONTICK": "1",
+        "GCM_PREPAREFLIP_QUEUE": "1",
+        "GCM_NV3089_GPU_COPY": "1",
+        "PS3RECOMP_RSX_ENGINE": "dispatch",
+        "SOTC_QUIET": "1",
+        "SOTC_60FPS": "0"
+      }
+    }
+  }
+}
